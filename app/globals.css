@@ -1,26 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand */
+  --color-primary: #6a4dff;
+  --color-primary-dark: #5b3ff0;
+  --color-primary-soft: #efebff;
+  --color-primary-ink: #4a32c9;
+
+  /* Surfaces */
+  --color-background: #fcfbff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f4ff;
+  --color-border: #e9e7f4;
+
+  /* Text */
+  --color-heading: #1b1a33;
+  --color-body: #3a3960;
+  --color-muted: #6b6a86;
+  --color-subtle: #8a89a6;
+
+  /* Collections: main colour, soft background, dark text */
+  --color-biology: #12a07a;
+  --color-biology-soft: #e2f5ee;
+  --color-biology-ink: #0b6f54;
+
+  --color-programming: #3f6bf4;
+  --color-programming-soft: #e5ecff;
+  --color-programming-ink: #2548b8;
+
+  --color-design: #f0822d;
+  --color-design-soft: #ffeedd;
+  --color-design-ink: #a9500f;
+
+  --color-personal: #e04f8b;
+  --color-personal-soft: #ffe5f0;
+  --color-personal-ink: #a8285e;
+
+  /* Fonts: font-sans for the interface, font-serif for headings and note titles */
+  --font-sans: "Inter", system-ui, Arial, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+
+  /* Soft shadows */
+  --shadow-card: 0 10px 24px -20px rgb(110 90 200 / 0.4);
+  --shadow-button: 0 8px 18px -8px rgb(91 63 240 / 0.7);
+
+  /* Fonts */
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Lora", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable pieces from the design */
+@utility app-backdrop {
+  background:
+    radial-gradient(700px 480px at 8% 4%, #f9d9ea 0%, transparent 62%),
+    radial-gradient(760px 520px at 96% 8%, #d6e6fb 0%, transparent 62%),
+    radial-gradient(800px 520px at 90% 100%, #ddf2e8 0%, transparent 60%),
+    #f4f0fc;
+}
+
+@utility sidebar-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f2ff 60%, #f1ecff 100%);
+}
+
+@utility hero-surface {
+  background:
+    radial-gradient(360px 240px at 8% 110%, rgb(255 196 224 / 0.75), transparent 70%),
+    radial-gradient(420px 260px at 100% 0%, rgb(167 214 255 / 0.7), transparent 70%),
+    linear-gradient(115deg, #ece6ff 0%, #f6eeff 48%, #e9f1ff 100%);
 }
