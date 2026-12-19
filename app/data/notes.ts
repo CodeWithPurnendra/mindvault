@@ -150,6 +150,13 @@ export function isCollectionName(value: string | undefined): value is Collection
     return collections.some((name) => name === value)
 }
 
+// Case-insensitive lookup: "drawing", "Drawing" and "DRAWING" all return "Drawing".
+export function findCollection(value: string | undefined): CollectionName | undefined {
+    if (!value) return undefined
+    const wanted = value.trim().toLowerCase()
+    return collections.find((name) => name.toLowerCase() === wanted)
+}
+
 export function getNotesByCollection(collection: CollectionName): NoteItem[] {
     return notes.filter((note) => note.collection === collection)
 }
