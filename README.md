@@ -21,8 +21,6 @@ A personal knowledge dashboard for capturing study notes and sorting them into c
 
 ![MindVault dashboard](./public/screenshot.png)
 
-> Add a screenshot of your dashboard at `public/screenshot.png`.
-
 ## ✨ Features
 
 - 📊 **Quick stats:** total notes, collections and favorites at a glance
