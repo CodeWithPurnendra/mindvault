@@ -1,5 +1,6 @@
+// app/components/NoteCard/page.tsx (or app/components/NoteCard.tsx)
 
-import { Dna, FlaskConical, Atom, Code, Palette } from "lucide-react"
+import { Dna, FlaskConical, Atom, Code, Palette, Star } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { CollectionName, NoteItem } from "@/app/data/notes"
 
@@ -61,13 +62,24 @@ function CardArt({ id }: { id: string }) {
 }
 
 export default function NoteCard({ note }: { note: NoteItem }) {
-    const { id, title, preview, collection, dotColor, updatedAt } = note
+    const { id, title, preview, collection, dotColor, updatedAt, isFavorite } = note
     const { icon: Icon, banner, accent } = collectionStyles[collection]
 
     return (
         <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all hover:-translate-y-0.5 hover:shadow-md">
             <div className={`relative h-28 shrink-0 bg-gradient-to-br ${banner} ${accent}`}>
                 <CardArt id={`dots-${id}`} />
+
+                {isFavorite && (
+                    <div
+                        className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5"
+                        title="Favorite"
+                    >
+                        <Star size={14} className="fill-amber-400 text-amber-400" aria-hidden="true" />
+                        <span className="sr-only">Favorite note</span>
+                    </div>
+                )}
+
                 <div className="absolute bottom-3 left-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
                     <Icon size={22} />
                 </div>

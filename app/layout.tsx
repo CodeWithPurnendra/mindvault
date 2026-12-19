@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SideBar from "./components/SideBar/page";
@@ -14,8 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MindVault",
-  description: "Your personal knowledge management space",
+  title: {
+    default: "MindVault",
+    template: "%s | MindVault",
+  },
+  description: "Your second brain. Your ideas, organized.",
+  applicationName: "MindVault",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#6D4AFF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

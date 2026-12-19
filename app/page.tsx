@@ -13,18 +13,21 @@ const stats = [
     value: notes.length,
     icon: FileText,
     caption: `Across ${collections.length} collections`,
+    href: "/notes",
   },
   {
     label: "Collections",
     value: collections.length,
     icon: Folder,
     caption: "Organized workspaces",
+    href: "/notes",
   },
   {
     label: "Favorites",
     value: getFavoriteNotes().length,
     icon: Star,
     caption: "Pinned for quick access",
+    href: "/favorites",
   },
 ]
 
@@ -38,16 +41,18 @@ export default function Home() {
             A little progress every day adds up.
           </p>
         </div>
-        <div className="relative w-full sm:w-72">
+
+        <form action="/notes" method="get" role="search" className="relative w-full sm:w-72">
           <Search size={18} color="gray" className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
-            name="search"
+            name="q"
             id="search"
+            aria-label="Search notes"
             placeholder="Search notes..."
             className="w-full pl-9 pr-4 py-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-sm focus:outline-none focus:border-[var(--color-primary)]"
           />
-        </div>
+        </form>
       </header>
 
       <section className="flex items-center justify-between gap-6 mt-8">
@@ -62,10 +67,11 @@ export default function Home() {
       </section>
 
       <section className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {stats.map(({ label, value, icon: Icon, caption }) => (
-          <div
+        {stats.map(({ label, value, icon: Icon, caption, href }) => (
+          <Link
             key={label}
-            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
+            href={href}
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-sm text-[var(--color-muted)]">{label}</h2>
@@ -73,7 +79,7 @@ export default function Home() {
             </div>
             <div className="text-2xl font-bold mt-2">{value}</div>
             <p className="text-xs text-[var(--color-muted)] mt-1">{caption}</p>
-          </div>
+          </Link>
         ))}
       </section>
 
