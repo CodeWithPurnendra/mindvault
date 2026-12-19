@@ -73,7 +73,7 @@ mindvault/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR-USERNAME/mindvault.git
+git clone https://github.com/CodeWithPurnendra/mindvault.git
 
 # 2. Go into the project folder
 cd mindvault
