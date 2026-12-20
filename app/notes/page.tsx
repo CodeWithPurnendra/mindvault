@@ -1,11 +1,9 @@
-// app/notes/page.tsx
-
 import { Suspense } from "react"
 import Link from "next/link"
 import { Plus } from "lucide-react"
 import NoteCard from "@/app/components/NoteCard/page"
 import SearchBar from "@/app/components/SearchBar/SearchBar"
-import { notes, getNotesByCollection, findCollection } from "@/app/data/notes"
+import { getAllNotes, getNotesByCollection, findCollection } from "@/db/queries"
 import type { NoteItem } from "@/app/data/notes"
 
 type NotesSearchParams = Promise<{ collection?: string; q?: string }>
@@ -39,7 +37,9 @@ async function NotesContent({ searchParams }: { searchParams: NotesSearchParams 
     const activeCollection = findCollection(collection)
     const query = typeof q === "string" ? q.trim().toLowerCase() : ""
 
-    const baseNotes = activeCollection ? getNotesByCollection(activeCollection) : notes
+    const baseNotes: NoteItem[] = activeCollection
+        ? getNotesByCollection(activeCollection)
+        : getAllNotes()
     const visibleNotes = query ? baseNotes.filter((note) => matchesQuery(note, query)) : baseNotes
 
     const hasFilters = Boolean(activeCollection || query)
@@ -54,13 +54,13 @@ async function NotesContent({ searchParams }: { searchParams: NotesSearchParams 
                         {query && <> matching “{q?.trim()}”</>}
                     </p>
                 </div>
-                <button
-                    type="button"
+                <Link
+                    href="/notes/new"
                     className="shrink-0 bg-[var(--color-primary)] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-medium transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
                     <Plus size={16} className="shrink-0" />
                     New note
-                </button>
+                </Link>
             </header>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

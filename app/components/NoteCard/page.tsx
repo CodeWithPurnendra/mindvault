@@ -1,8 +1,7 @@
-// app/components/NoteCard/page.tsx (or app/components/NoteCard.tsx)
-
-import { Dna, FlaskConical, Atom, Code, Palette, Star } from "lucide-react"
+import { Dna, FlaskConical, Atom, Code, Palette, FileText } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-import type { CollectionName, NoteItem } from "@/app/data/notes"
+import type { NoteItem } from "@/app/data/notes"
+import FavoriteButton from "../FavoirtesButton/FavoriteButton"
 
 type CollectionStyle = {
     icon: LucideIcon
@@ -10,7 +9,8 @@ type CollectionStyle = {
     accent: string
 }
 
-const collectionStyles: Record<CollectionName, CollectionStyle> = {
+// Full class names are written out so Tailwind can detect them.
+const collectionStyles: Record<string, CollectionStyle> = {
     Biology: {
         icon: Dna,
         banner: "from-emerald-500/25 to-teal-500/5",
@@ -18,8 +18,8 @@ const collectionStyles: Record<CollectionName, CollectionStyle> = {
     },
     Chemistry: {
         icon: FlaskConical,
-        banner: "from-purple-500/25 to-fuchsia-500/5",
-        accent: "text-purple-600",
+        banner: "from-amber-500/25 to-orange-500/5",
+        accent: "text-amber-600",
     },
     Physics: {
         icon: Atom,
@@ -28,14 +28,21 @@ const collectionStyles: Record<CollectionName, CollectionStyle> = {
     },
     Programming: {
         icon: Code,
-        banner: "from-amber-500/25 to-orange-500/5",
-        accent: "text-amber-600",
+        banner: "from-violet-500/25 to-purple-500/5",
+        accent: "text-violet-600",
     },
     Drawing: {
         icon: Palette,
-        banner: "from-pink-500/25 to-rose-500/5",
-        accent: "text-pink-600",
+        banner: "from-rose-500/25 to-pink-500/5",
+        accent: "text-rose-600",
     },
+}
+
+// Used for "Uncategorized" notes or any collection added later
+const defaultStyle: CollectionStyle = {
+    icon: FileText,
+    banner: "from-gray-500/25 to-slate-500/5",
+    accent: "text-gray-600",
 }
 
 function CardArt({ id }: { id: string }) {
@@ -63,22 +70,16 @@ function CardArt({ id }: { id: string }) {
 
 export default function NoteCard({ note }: { note: NoteItem }) {
     const { id, title, preview, collection, dotColor, updatedAt, isFavorite } = note
-    const { icon: Icon, banner, accent } = collectionStyles[collection]
+    const { icon: Icon, banner, accent } = collectionStyles[collection] ?? defaultStyle
 
     return (
         <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all hover:-translate-y-0.5 hover:shadow-md">
             <div className={`relative h-28 shrink-0 bg-gradient-to-br ${banner} ${accent}`}>
                 <CardArt id={`dots-${id}`} />
 
-                {isFavorite && (
-                    <div
-                        className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5"
-                        title="Favorite"
-                    >
-                        <Star size={14} className="fill-amber-400 text-amber-400" aria-hidden="true" />
-                        <span className="sr-only">Favorite note</span>
-                    </div>
-                )}
+                <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
+                    <FavoriteButton noteId={id} isFavorite={isFavorite} />
+                </div>
 
                 <div className="absolute bottom-3 left-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
                     <Icon size={22} />

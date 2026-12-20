@@ -1,14 +1,17 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { connection } from "next/server"
 import { Star } from "lucide-react"
 import NoteCard from "@/app/components/NoteCard/page"
-import { getFavoriteNotes } from "@/app/data/notes"
+import { getFavoriteNotes } from "@/db/queries"
 
 export const metadata: Metadata = {
     title: "Favorites",
 }
 
-export default function FavoritesPage() {
+async function FavoritesContent() {
+    await connection()
     const favorites = getFavoriteNotes()
 
     return (
@@ -44,5 +47,13 @@ export default function FavoritesPage() {
                 </div>
             )}
         </main>
+    )
+}
+
+export default function FavoritesPage() {
+    return (
+        <Suspense fallback={<main className="min-w-0 flex-1 p-5 sm:p-8" />}>
+            <FavoritesContent />
+        </Suspense>
     )
 }

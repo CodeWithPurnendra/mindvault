@@ -14,7 +14,7 @@ export type NoteItem = {
     id: number
     title: string
     preview: string
-    collection: CollectionName
+    collection: string
     dotColor: string
     updatedAt: string
     isFavorite: boolean

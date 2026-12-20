@@ -1,37 +1,44 @@
-// app/page.tsx
-
 import { Search, Plus, FileText, Folder, Star } from "lucide-react"
 import Link from "next/link"
 import NoteCard from "@/app/components/NoteCard/page"
-import { notes, collections, getFavoriteNotes } from "@/app/data/notes"
+import {
+  getAllNotes,
+  getCollections,
+  getFavoriteNotes,
+  getRecentNotes,
+} from "@/db/queries"
 
-const recentNotes = notes.slice(0, 3)
-
-const stats = [
-  {
-    label: "Total Notes",
-    value: notes.length,
-    icon: FileText,
-    caption: `Across ${collections.length} collections`,
-    href: "/notes",
-  },
-  {
-    label: "Collections",
-    value: collections.length,
-    icon: Folder,
-    caption: "Organized workspaces",
-    href: "/notes",
-  },
-  {
-    label: "Favorites",
-    value: getFavoriteNotes().length,
-    icon: Star,
-    caption: "Pinned for quick access",
-    href: "/favorites",
-  },
-]
 
 export default function Home() {
+  const totalNotes = getAllNotes().length
+  const totalCollections = getCollections().length
+  const totalFavorites = getFavoriteNotes().length
+  const recentNotes = getRecentNotes(3)
+
+  const stats = [
+    {
+      label: "Total Notes",
+      value: totalNotes,
+      icon: FileText,
+      caption: `Across ${totalCollections} collections`,
+      href: "/notes",
+    },
+    {
+      label: "Collections",
+      value: totalCollections,
+      icon: Folder,
+      caption: "Organized workspaces",
+      href: "/collections",
+    },
+    {
+      label: "Favorites",
+      value: totalFavorites,
+      icon: Star,
+      caption: "Pinned for quick access",
+      href: "/favorites",
+    },
+  ]
+
   return (
     <main className="min-w-0 flex-1 p-5 sm:p-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -57,13 +64,13 @@ export default function Home() {
 
       <section className="flex items-center justify-between gap-6 mt-8">
         <h2 className="font-serif text-[var(--color-muted)]">Your ideas, organized</h2>
-        <button
-          type="button"
+        <Link
+          href="/notes/new"
           className="shrink-0 bg-[var(--color-primary)] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-medium transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
         >
           <Plus size={16} className="shrink-0" />
           New note
-        </button>
+        </Link>
       </section>
 
       <section className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -91,11 +98,15 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {recentNotes.map((note) => (
-            <NoteCard key={note.id} note={note} />
-          ))}
-        </div>
+        {recentNotes.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentNotes.map((note) => (
+              <NoteCard key={note.id} note={note} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-[var(--color-muted)]">No notes yet. Create your first one.</p>
+        )}
       </section>
     </main>
   )
