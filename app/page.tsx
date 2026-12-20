@@ -1,6 +1,9 @@
-import { Search, Plus, FileText, Folder, Star } from "lucide-react"
+import { Suspense } from "react"
 import Link from "next/link"
+import { connection } from "next/server"
+import { Plus, FileText, Folder, Star } from "lucide-react"
 import NoteCard from "@/app/components/NoteCard/page"
+import DashboardSearch from "@/app/components/DashboardSearch/DashboardSearch"
 import {
   getAllNotes,
   getCollections,
@@ -8,8 +11,9 @@ import {
   getRecentNotes,
 } from "@/db/queries"
 
+async function HomeContent() {
+  await connection()
 
-export default function Home() {
   const totalNotes = getAllNotes().length
   const totalCollections = getCollections().length
   const totalFavorites = getFavoriteNotes().length
@@ -49,17 +53,7 @@ export default function Home() {
           </p>
         </div>
 
-        <form action="/notes" method="get" role="search" className="relative w-full sm:w-72">
-          <Search size={18} color="gray" className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            name="q"
-            id="search"
-            aria-label="Search notes"
-            placeholder="Search notes..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-sm focus:outline-none focus:border-[var(--color-primary)]"
-          />
-        </form>
+        <DashboardSearch />
       </header>
 
       <section className="flex items-center justify-between gap-6 mt-8">
@@ -109,5 +103,13 @@ export default function Home() {
         )}
       </section>
     </main>
+  )
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<main className="min-w-0 flex-1 p-5 sm:p-8" />}>
+      <HomeContent />
+    </Suspense>
   )
 }
