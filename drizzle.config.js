@@ -1,10 +1,15 @@
 import { defineConfig } from "drizzle-kit";
 
+try {
+    process.loadEnvFile(".env.local");
+} catch {}
+
 export default defineConfig({
     schema: "./db/schema.js",
     out: "./drizzle",
-    dialect: "sqlite",
+    dialect: "turso",
     dbCredentials: {
-        url: "./data/mindvault.db",
-    }
-})
+        url: process.env.TURSO_DATABASE_URL,
+        authToken: process.env.TURSO_AUTH_TOKEN,
+    },
+});

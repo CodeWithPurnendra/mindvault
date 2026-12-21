@@ -1,14 +1,16 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { connection } from "next/server"
 import { getCollectionsWithCounts } from "@/db/queries"
 
 export const metadata: Metadata = {
     title: "Collections",
 }
 
-
-export default function CollectionsPage() {
-    const collections = getCollectionsWithCounts()
+async function CollectionsContent() {
+    await connection()
+    const collections = await getCollectionsWithCounts()
 
     return (
         <main className="min-w-0 flex-1 p-5 sm:p-8">
@@ -38,5 +40,13 @@ export default function CollectionsPage() {
                 ))}
             </div>
         </main>
+    )
+}
+
+export default function CollectionsPage() {
+    return (
+        <Suspense fallback={<main className="min-w-0 flex-1 p-5 sm:p-8" />}>
+            <CollectionsContent />
+        </Suspense>
     )
 }

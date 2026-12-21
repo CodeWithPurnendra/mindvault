@@ -1,20 +1,19 @@
 import "server-only";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema.js";
-import fs from "node:fs";
-import path from "node:path";
 
-const dbpath = path.join(process.cwd(), "data", "mindvault.db")
+const url = process.env.TURSO_DATABASE_URL;
+if (!url) {
+    throw new Error("TURSO_DATABASE_URL is not set. Add it to .env.local.");
+}
 
-fs.mkdirSync(path.dirname(dbpath), { recursive: true })
-
-const sqlite = globalThis.__mindvaultSqlite ?? new Database(dbpath);
+const client =
+    globalThis.__mindvaultLibsql ??
+    createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
 
 if (process.env.NODE_ENV !== "production") {
-    globalThis.__mindvaultSqlite = sqlite
+    globalThis.__mindvaultLibsql = client;
 }
-sqlite.pragma("journal_mode = WAL");
-sqlite.pragma("foreign_keys = ON");
 
-export const db = drizzle(sqlite, { schema })
+export const db = drizzle(client, { schema });

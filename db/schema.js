@@ -13,6 +13,8 @@ export const notes = sqliteTable("notes", {
     preview: text("preview").notNull(),
     collectionId: integer("collection_id").references(() => collections.id, { onDelete: "set null" }),
     isFavorite: integer("is_favorite", { mode: "boolean" }).notNull().default(false),
-    updatedAt: text("updated_at").notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+        .notNull()
+        .$defaultFn(() => new Date()),
     tagsJson: text("tags_json").notNull().default("[]"),
 });

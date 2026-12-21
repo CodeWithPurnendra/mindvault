@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 async function NewNoteContent() {
     await connection()
-    const collections = getCollections()
+    const collections = await getCollections()
 
     return (
         <main className="min-w-0 flex-1 p-5 sm:p-8">
