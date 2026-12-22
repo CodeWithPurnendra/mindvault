@@ -1,8 +1,9 @@
-
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SideBar from "./components/SideBar/page";
+import SidebarUser from "./components/SideBar/SidebarUser";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,7 +36,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <div className="flex min-h-screen">
-          <SideBar />
+          <SideBar
+            footer={
+              <Suspense
+                fallback={
+                  <div className="h-[58px] animate-pulse rounded-xl bg-[var(--color-surface-muted)]" />
+                }
+              >
+                <SidebarUser />
+              </Suspense>
+            }
+          />
           <div className="min-w-0 flex-1">{children}</div>
         </div>
       </body>

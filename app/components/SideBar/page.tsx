@@ -1,7 +1,9 @@
 'use client';
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, FileText, Star, Bookmark, Folder, Icon } from "lucide-react";
+import { LayoutDashboard, FileText, Star, Bookmark, Folder } from "lucide-react";
+
 const navlinks = [
     { id: 1, name: 'Overview', href: '/', icon: LayoutDashboard },
     { id: 2, name: 'All Notes', href: '/notes', icon: FileText },
@@ -18,8 +20,12 @@ const collectionArray = [
     { id: 5, name: 'Drawing', href: '/notes?collection=drawing', color: 'deeppink' },
 ]
 
-export default function SideBar() {
+export default function SideBar({ footer }: { footer?: ReactNode }) {
     const pathname = usePathname();
+
+    // The sign-in page is full screen, without the sidebar
+    if (pathname === "/login") return null;
+
     return (
         <aside className="flex flex-col gap-2 bg-[var(--color-background)] text-black w-64 border-r border-[var(--color-border)] p-3 sticky top-0 h-screen overflow-y-auto">
             <div className="flex items-center gap-2.5">
@@ -52,22 +58,7 @@ export default function SideBar() {
                 )
             })}
 
-            <div className="mt-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
-
-                <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-8 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-primary-ink)]">
-                        MV
-                    </span>
-                    <div className="min-w-0 flex-1">
-                        <p className="truncate font-sans text-sm font-medium text-[var(--color-ink)]">
-                            Personal Vault
-                        </p>
-                        <p className="truncate font-sans text-xs text-[var(--color-muted)]">
-                            Free Workspace
-                        </p>
-                    </div>
-                </div>
-            </div>
+            <div className="mt-auto">{footer}</div>
         </aside>
     )
 }
