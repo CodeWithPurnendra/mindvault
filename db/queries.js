@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./index";
 import { notes, collections } from "./schema";
-import { eq, desc, count } from "drizzle-orm";
+import { and, eq, desc, count } from "drizzle-orm";
 import { formatRelative } from "./time";
 
 function parseTags(json) {
@@ -13,7 +13,7 @@ function parseTags(json) {
     }
 }
 
-export async function getAllNotes() {
+export async function getAllNotes(userId) {
     const rows = await db
         .select({
             id: notes.id,
@@ -27,6 +27,7 @@ export async function getAllNotes() {
         })
         .from(notes)
         .leftJoin(collections, eq(notes.collectionId, collections.id))
+        .where(eq(notes.userId, userId))
         .orderBy(desc(notes.updatedAt), desc(notes.id));
 
     return rows.map(({ tagsJson, collection, dotColor, updatedAt, ...n }) => ({
@@ -38,12 +39,13 @@ export async function getAllNotes() {
     }));
 }
 
+// Collections are shared by everyone
 export async function getCollections() {
     return db.select().from(collections).orderBy(collections.id);
 }
 
-// Each collection with its note count (0 if empty)
-export async function getCollectionsWithCounts() {
+// Each collection with the number of THIS user's notes in it
+export async function getCollectionsWithCounts(userId) {
     return db
         .select({
             id: collections.id,
@@ -53,7 +55,10 @@ export async function getCollectionsWithCounts() {
             noteCount: count(notes.id),
         })
         .from(collections)
-        .leftJoin(notes, eq(notes.collectionId, collections.id))
+        .leftJoin(
+            notes,
+            and(eq(notes.collectionId, collections.id), eq(notes.userId, userId))
+        )
         .groupBy(collections.id)
         .orderBy(collections.id);
 }
@@ -66,17 +71,17 @@ export async function findCollection(value) {
     return all.find((c) => c.slug === v || c.name.toLowerCase() === v)?.name;
 }
 
-export async function getNotesByCollection(name) {
-    const all = await getAllNotes();
+export async function getNotesByCollection(name, userId) {
+    const all = await getAllNotes(userId);
     return all.filter((n) => n.collection === name);
 }
 
-export async function getFavoriteNotes() {
-    const all = await getAllNotes();
+export async function getFavoriteNotes(userId) {
+    const all = await getAllNotes(userId);
     return all.filter((n) => n.isFavorite);
 }
 
-export async function getRecentNotes(limit = 3) {
-    const all = await getAllNotes();
+export async function getRecentNotes(userId, limit = 3) {
+    const all = await getAllNotes(userId);
     return all.slice(0, limit);
 }

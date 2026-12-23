@@ -4,6 +4,7 @@ import { connection } from "next/server"
 import { Plus, FileText, Folder, Star } from "lucide-react"
 import NoteCard from "@/app/components/NoteCard/page"
 import DashboardSearch from "@/app/components/DashboardSearch/DashboardSearch"
+import { requireUser } from "@/lib/session"
 import {
   getAllNotes,
   getCollections,
@@ -13,11 +14,12 @@ import {
 
 async function HomeContent() {
   await connection()
+  const user = await requireUser()
 
-  const totalNotes = getAllNotes().length
-  const totalCollections = getCollections().length
-  const totalFavorites = getFavoriteNotes().length
-  const recentNotes = getRecentNotes(3)
+  const totalNotes = (await getAllNotes(user.id)).length
+  const totalCollections = (await getCollections()).length
+  const totalFavorites = (await getFavoriteNotes(user.id)).length
+  const recentNotes = await getRecentNotes(user.id, 3)
 
   const stats = [
     {
